@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Caleb y Sarah: Rescate en Acción</title>
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body class="menu-active">
+  <div id="ui">
+    <div>CAP. <span id="lvl-num">1</span>/<span id="level-total">20</span></div>
+    <div class="p1-ui" id="hud-caleb">👦 Caleb <span id="p1-hp">❤️❤️❤️❤️❤️</span> <span id="p1-power">⚪</span></div>
+    <div class="xp-ui">⭐ NV.<span id="xp-lvl">1</span></div>
+    <div class="berry-count">💎 <span id="gems">0</span></div>
+    <div class="memory-count" aria-label="Grabaciones encontradas">📼 <span id="memory-count">0/6</span></div>
+    <div class="p2-ui" id="hud-sarah">👧 Sarah <span id="p2-hp">❤️❤️❤️❤️❤️</span> <span id="p2-power">⚪</span></div>
+  </div>
+
+  <div id="mission-bar">
+    <strong id="episode-name">EPISODIO 1: LA CARRETERA DEL CAOS</strong> |
+    ✨ MISIÓN: <span id="mission-text">Prepara el auto del Dr. Frederick</span>
+    <span id="power-timer-box" class="hidden"> | 🔮 PODER: <strong id="power-timer">20</strong>s</span>
+    <span id="air-box" class="hidden"> | 🫧 AIRE: <strong id="air-value">100</strong>%</span>
+    <span id="car-health-box" class="hidden"> | 🚗 AUTO: <strong id="car-health">100</strong>%</span>
+    <span id="heli-health-box" class="hidden"> | 🚁 HELI: <strong id="heli-health">100</strong>%</span>
+  </div>
+
+  <div id="game-container">
+    <canvas id="game" width="800" height="460" tabindex="0"></canvas>
+    <canvas id="menu-bg" width="800" height="460"></canvas>
+
+    <!-- MENÚ PRINCIPAL -->
+    <div id="overlay">
+      <div class="title-box">
+        <span class="badge">✨ TEMPORADA 1: OPERACIÓN RESCATE ✨</span>
+        <h1 class="fancy-title">CALEB Y SARAH<br><span>RESCATE EN ACCIÓN</span></h1>
+        <p class="subtitle">Caleb y Sarah en busca de su papito</p>
+      </div>
+
+      <div class="menu-buttons" id="main-menu">
+        <button class="menu-btn btn-caleb" id="btn-1p-caleb">👦 JUGAR COMO CALEB</button>
+        <button class="menu-btn btn-sarah" id="btn-1p-sarah">👧 JUGAR COMO SARAH</button>
+        <button class="menu-btn btn-2p" id="btn-2p">👦👧 2 JUGADORES (HERMANOS)</button>
+        <a class="menu-btn btn-donate" href="https://ko-fi.com/frederickvelasquez" target="_blank" rel="noopener noreferrer">
+          ☕ Apóyame en Ko-fi
+        </a>
+        <button class="menu-btn btn-opt" id="btn-opt" aria-label="Opciones">⚙️ Opciones</button>
+      </div>
+
+      <div class="setup-panel hidden" id="setup-panel">
+        <h2 id="setup-title">Prepara tu aventura</h2>
+        <span class="pet-label">Elige a tu compañera o compañero</span>
+        <div class="pet-card-grid" role="group" aria-label="Mascotas seleccionables">
+          <button class="pet-card selected" type="button" data-pet="max" aria-pressed="true" aria-describedby="pet-description"><span class="pet-face">🐶</span><strong>Max</strong><small>Perro robótico</small></button>
+          <button class="pet-card" type="button" data-pet="luna" aria-pressed="false" aria-describedby="pet-description"><span class="pet-face">🐱</span><strong>Luna</strong><small>Gata ninja</small></button>
+          <button class="pet-card" type="button" data-pet="pico" aria-pressed="false" aria-describedby="pet-description"><span class="pet-face">🦅</span><strong>Pico</strong><small>Halcón cibernético</small></button>
+          <button class="pet-card" type="button" data-pet="tortu" aria-pressed="false" aria-describedby="pet-description"><span class="pet-face">🐢</span><strong>Tortu</strong><small>Tortuga escudo</small></button>
+          <button class="pet-card" type="button" data-pet="chispa" aria-pressed="false" aria-describedby="pet-description"><span class="pet-face">🐿️</span><strong>Chispa</strong><small>Hurón eléctrico</small></button>
+          <button class="pet-card" type="button" data-pet="burbujas" aria-pressed="false" aria-describedby="pet-description"><span class="pet-face">🦦</span><strong>Burbujas</strong><small>Nutria ingeniera</small></button>
+        </div>
+        <p id="pet-description" class="pet-description">Max: ladrido sónico; revela gemas secretas.</p>
+        <label class="pet-label" for="chapter-select">Capítulo inicial</label>
+        <select id="chapter-select">
+          <option value="0">Cap. 1: El secuestro de Papá</option>
+          <option value="1">Cap. 2: La Carretera del Caos</option>
+          <option value="5">Cap. 6: Brutus Vance 🚛</option>
+          <option value="6">Cap. 7: Túneles de Sombra</option>
+          <option value="8">Cap. 9: Capitana Hydra</option>
+          <option value="9">Cap. 10: El Ascenso Infinito</option>
+          <option value="12">Cap. 13: La Torre de los Vientos</option>
+          <option value="15">Cap. 16: Director Cero</option>
+          <option value="16">Cap. 17: Cacería en el cielo 🚁</option>
+          <option value="17">Cap. 18: El Hangar de la Esperanza</option>
+          <option value="18">Cap. 19: El Laberinto de los Ecos 🧩</option>
+          <option value="19">Cap. 20: El Cuartel del Faro 🌌</option>
+        </select>
+        <button class="menu-btn btn-start" id="btn-start-adventure">¡A la aventura!</button>
+        <button class="menu-btn btn-back" id="btn-setup-back">Volver</button>
+      </div>
+
+      <div class="options-panel hidden" id="options-panel">
+        <h2>⚙️ OPCIONES</h2>
+        <div class="opt-row">
+          <span>Música del juego (acción en jefes):</span>
+          <button class="opt-toggle" id="toggle-music">ACTIVADA 🎵</button>
+        </div>
+        <div class="opt-row">
+          <span>Efectos de Sonido:</span>
+          <button class="opt-toggle" id="toggle-sound">ACTIVADO 🔊</button>
+        </div>
+        <button class="menu-btn btn-back" id="btn-back">⬅ VOLVER</button>
+      </div>
+    </div>
+
+    <div id="story-box" class="hidden">
+      <div id="story-speaker">📖 HISTORIA</div>
+      <p id="story-text"></p>
+      <button id="story-next">CONTINUAR ▶</button>
+    </div>
+    <div id="mini-game-box" class="hidden" role="dialog" aria-live="polite">
+      <strong>MINI RETO: RECONECTAR LA SEÑAL</strong>
+      <span id="mini-game-sequence"></span>
+      <small id="mini-game-status"></small>
+      <small>Usa las flechas indicadas · Esc para salir</small>
+    </div>
+    <div id="word-search-box" class="hidden" role="dialog" aria-modal="true" aria-labelledby="word-search-title">
+      <strong id="word-search-title">SOPA DE LETRAS · ARCHIVO SOMBRA</strong>
+      <p>Sin reloj ni castigos. Pulsa «Ver pista» y toca las letras iluminadas, de izquierda a derecha.</p>
+      <div id="word-search-words" aria-live="polite"></div>
+      <button id="word-search-hint" type="button">Ver pista fácil</button>
+      <div id="word-search-grid" role="grid" aria-label="Cuadrícula de sopa de letras"></div>
+      <small id="word-search-status" aria-live="polite">Busca los nombres de los enemigos.</small>
+      <button id="word-search-close" type="button">Cerrar · Esc</button>
+    </div>
+  </div>
+
+  <div id="controls">
+    <div><strong>👦 Caleb:</strong> Mover <kbd>A</kbd><kbd>D</kbd> | Saltar <kbd>W</kbd> | Dash <kbd>Q</kbd> | Disparar <kbd>F</kbd></div>
+    <div><strong>👧 Sarah:</strong> Mover <kbd>←</kbd><kbd>→</kbd> | Saltar <kbd>↑</kbd> | Disparar <kbd>K</kbd></div>
+    <div><strong>🐾 Interacción:</strong> Mascota <kbd>X</kbd> | Habilidad <kbd>E</kbd> | Consola <kbd>Enter</kbd> | Punto seguro <kbd>R</kbd></div>
+    <div><strong>🧗 Paredes:</strong> Mantén dirección contra la pared y pulsa salto para impulsarte.</div>
+    <div><strong>☁️ Nubes:</strong> Aterriza sobre ellas para rebotar más alto.</div>
+    <div><strong>🚗 Conducción:</strong> Caleb cambia carril con <kbd>W</kbd><kbd>S</kbd>, acelera con <kbd>D</kbd>; Sarah apunta con <kbd>↑</kbd><kbd>↓</kbd> y dispara con <kbd>K</kbd></div>
+    <div><strong>🚁 Helicóptero:</strong> Caleb vuela con <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> y dispara <kbd>F</kbd>; Sarah vuela con flechas y dispara <kbd>K</kbd>. En cooperativo, Caleb pilota y Sarah dispara.</div>
+  </div>
+
+  <script src="datos.js?v=11"></script>
+  <script src="logica.js?v=11"></script>
+  <script src="graficos.js?v=11"></script>
+</body>
+</html>
